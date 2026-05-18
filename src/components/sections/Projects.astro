@@ -1,0 +1,78 @@
+---
+import type { CollectionEntry } from "astro:content";
+import SectionHeading from "../ui/SectionHeading.astro";
+import ProjectVisual from "../visuals/ProjectVisual.astro";
+import { getProjectUrl } from "../../lib/projects";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+
+const { projects } = Astro.props;
+const featured = projects.find((project) => project.slug === "enquiro");
+const others = projects.filter((project) => project.slug !== "enquiro");
+---
+
+<section class="section-shell" id="projects">
+  <SectionHeading
+    eyebrow="My projects"
+    title="Selected work I have built."
+    summary="These are the projects I use to show how I think through AI workflows, computer vision, robotics, and systems problems."
+  />
+
+  {featured && (
+    <article class="featured-project">
+      <a class="project-cover-link" href={getProjectUrl(featured)} aria-label={`Open ${featured.data.title} project details`}></a>
+      <div>
+        <div class="project-title-row">
+          <p class="eyebrow">My main project</p>
+          <span>{featured.data.status}</span>
+        </div>
+        <h3>{featured.data.title} - {featured.data.subtitle}</h3>
+        <p>{featured.data.summary}</p>
+        <ul class="project-highlights">
+          {featured.data.highlights.map((highlight) => <li>{highlight}</li>)}
+        </ul>
+        <div class="tag-row">
+          {featured.data.stack.map((item) => <span>{item}</span>)}
+        </div>
+        <div class="link-row">
+          <a class="project-action project-action-primary" href={getProjectUrl(featured)}>How I built it</a>
+          {featured.data.links.live && <a class="project-action" href={featured.data.links.live} target="_blank" rel="noreferrer">Live demo</a>}
+          {featured.data.links.github && <a class="project-action" href={featured.data.links.github} target="_blank" rel="noreferrer">GitHub</a>}
+        </div>
+      </div>
+      <div class="featured-visual-wrap">
+        <ProjectVisual motif={featured.data.visualMotif} label={`${featured.data.title} schematic visual`} />
+      </div>
+    </article>
+  )}
+
+  <div class="project-list">
+    {others.map((project, index) => (
+      <article class="project-row">
+        <a class="project-cover-link" href={getProjectUrl(project)} aria-label={`Open ${project.data.title} project details`}></a>
+        <div class="project-row-index">0{index + 2}</div>
+        <ProjectVisual motif={project.data.visualMotif} label={`${project.data.title} schematic visual`} />
+        <div class="project-row-body">
+          <div class="project-title-row">
+            <p class="project-meta">{project.data.category}</p>
+            <span>{project.data.status}</span>
+          </div>
+          <h3>{project.data.title}</h3>
+          <p>{project.data.summary}</p>
+          <ul class="compact-list">
+            {project.data.highlights.slice(0, 2).map((highlight) => <li>{highlight}</li>)}
+          </ul>
+          <div class="tag-row">
+            {project.data.stack.slice(0, 5).map((item) => <span>{item}</span>)}
+          </div>
+          <div class="link-row">
+            <a class="project-action project-action-primary" href={getProjectUrl(project)}>How I built it</a>
+            {project.data.links.github && <a class="project-action" href={project.data.links.github} target="_blank" rel="noreferrer">GitHub</a>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

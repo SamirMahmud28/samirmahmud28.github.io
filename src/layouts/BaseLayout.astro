@@ -1,0 +1,44 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://samirmahmud28.github.io").toString();
+---
+
+<!doctype html>
+<html lang="en" data-skin="evidence-engineer">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="theme-color" content="#0b0f14" />
+    <title>{title}</title>
+    <script is:inline>
+      const params = new URLSearchParams(window.location.search);
+      const skin = params.get("skin");
+      if (skin === "research-os" || skin === "evidence-engineer") {
+        document.documentElement.dataset.skin = skin;
+        window.localStorage.setItem("portfolio-skin", skin);
+      } else {
+        const savedSkin = window.localStorage.getItem("portfolio-skin");
+        if (savedSkin === "research-os" || savedSkin === "evidence-engineer") {
+          document.documentElement.dataset.skin = savedSkin;
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <slot />
+  </body>
+</html>

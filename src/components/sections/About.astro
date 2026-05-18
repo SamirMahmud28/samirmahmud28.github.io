@@ -1,0 +1,47 @@
+---
+import profile from "../../data/profile.json";
+import SectionHeading from "../ui/SectionHeading.astro";
+---
+
+<section class="section-shell about-section" id="about">
+  <SectionHeading
+    eyebrow="About me"
+    title="I like building things that can be inspected."
+    summary="My work sits around practical AI systems, full-stack product engineering, model evaluation, and simulation-based problem solving."
+  />
+  <div class="about-grid">
+    <article class="about-card">
+      <p class="project-meta">How I work</p>
+      <h3>Build the system, then explain the tradeoffs.</h3>
+      <p>
+        I am drawn to projects that have real moving parts: deployed apps,
+        structured workflows, measurable experiments, and implementation choices
+        I can explain clearly in an interview.
+      </p>
+    </article>
+    <article class="about-card">
+      <p class="project-meta">Where I am now</p>
+      <h3>Final-year CSE student in Dhaka.</h3>
+      <p>
+        I am completing my B.Sc. in CSE at North South University in Dhaka,
+        with an expected graduation in {profile.expectedGraduation}.
+      </p>
+    </article>
+    <article class="about-card">
+      <p class="project-meta">What I am aiming for</p>
+      <h3>AI and full-stack roles with technical ownership.</h3>
+      <p>
+        My goal is to work on teams where I can connect model behavior,
+        backend reliability, product interfaces, and clear documentation.
+      </p>
+    </article>
+    <article class="about-card">
+      <p class="project-meta">How this portfolio is organized</p>
+      <h3>Projects first, claims second.</h3>
+      <p>
+        I use Enquiro, CT segmentation, robot navigation, and CPU design to show
+        the range of systems I have worked through rather than relying on broad labels.
+      </p>
+    </article>
+  </div>
+</section>

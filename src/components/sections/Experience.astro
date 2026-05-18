@@ -1,0 +1,35 @@
+---
+import experience from "../../data/experience.json";
+import education from "../../data/education.json";
+import SectionHeading from "../ui/SectionHeading.astro";
+---
+
+<section class="section-shell two-column-section" id="experience">
+  <div>
+    <SectionHeading
+      eyebrow="My experience"
+      title="Remote operations, documentation, and product data work."
+      summary="Alongside my academic projects, I work on practical operational tasks where accuracy, consistency, and clear written output matter."
+    />
+  </div>
+  <div class="timeline-stack">
+    {experience.items.map((item) => (
+      <article class="timeline-card">
+        <p class="project-meta">{item.startDate} - {item.endDate} / {item.type}</p>
+        <h3>{item.role}</h3>
+        <a href={item.website} target="_blank" rel="noreferrer">{item.company}</a>
+        <p>{item.location}</p>
+        <ul class="compact-list">
+          {item.bullets.map((bullet) => <li>{bullet}</li>)}
+        </ul>
+      </article>
+    ))}
+    <article class="timeline-card">
+      <p class="project-meta">Education</p>
+      <h3>{education.school}</h3>
+      <p>{education.degree}</p>
+      <p>{education.location}</p>
+      <p>Expected graduation: {education.expectedGraduation}</p>
+    </article>
+  </div>
+</section>

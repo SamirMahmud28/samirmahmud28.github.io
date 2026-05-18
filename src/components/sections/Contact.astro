@@ -1,0 +1,22 @@
+---
+import profile from "../../data/profile.json";
+import links from "../../data/links.json";
+import resume from "../../data/resume.json";
+---
+
+<section class="section-shell contact-section" id="contact">
+  <div>
+    <p class="eyebrow">Next step</p>
+    <h2>Want to talk about an AI, full-stack, ML, or research-focused role?</h2>
+    <p>
+      I am looking for early-career opportunities where practical systems,
+      clear implementation, and technical ownership matter. Email is the easiest
+      way to reach me.
+    </p>
+  </div>
+  <div class="contact-actions">
+    <a class="button primary" href={links.email}>{profile.email}</a>
+    <a class="button secondary" href={resume.file}>{resume.label}</a>
+    <a class="button ghost" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+  </div>
+</section>

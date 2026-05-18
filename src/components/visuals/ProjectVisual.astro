@@ -1,0 +1,43 @@
+---
+interface Props {
+  motif: "agent-workflow" | "segmentation" | "robot-grid" | "circuit";
+  label: string;
+}
+
+const { motif, label } = Astro.props;
+---
+
+<figure class:list={["project-visual", `visual-${motif}`]} aria-label={label}>
+  {
+    motif === "agent-workflow" && (
+      <div class="workflow-map">
+        <span>Topic</span>
+        <span>Literature</span>
+        <span>Review</span>
+        <span>Outline</span>
+        <span>Draft</span>
+      </div>
+    )
+  }
+  {
+    motif === "segmentation" && (
+      <div class="scan-grid">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </div>
+    )
+  }
+  {
+    motif === "robot-grid" && (
+      <div class="robot-grid">
+        {Array.from({ length: 60 }).map((_, index) => <span class:list={[index % 11 === 0 && "path", index % 17 === 0 && "block", index === 58 && "goal"]}></span>)}
+      </div>
+    )
+  }
+  {
+    motif === "circuit" && (
+      <div class="circuit-board">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    )
+  }
+</figure>

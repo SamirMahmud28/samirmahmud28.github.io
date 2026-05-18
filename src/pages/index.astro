@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import Hero from "../components/sections/Hero.astro";
+import Projects from "../components/sections/Projects.astro";
+import Skills from "../components/sections/Skills.astro";
+import About from "../components/sections/About.astro";
+import Experience from "../components/sections/Experience.astro";
+import Contact from "../components/sections/Contact.astro";
+import { byPriority } from "../lib/projects";
+
+const projects = (await getCollection("projects")).sort(byPriority);
+const description = "Portfolio of Samir Mahmud, a final-year CSE student building deployed AI systems, multi-agent LLM workflows, computer vision models, and full-stack applications.";
+---
+
+<BaseLayout title="Samir Mahmud | AI & Full-Stack Engineering Portfolio" description={description}>
+  <Header />
+  <main id="main-content">
+    <Hero />
+    <Projects projects={projects} />
+    <Skills />
+    <About />
+    <Experience />
+    <Contact />
+  </main>
+  <Footer />
+</BaseLayout>

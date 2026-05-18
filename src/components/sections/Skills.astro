@@ -1,0 +1,32 @@
+---
+import skills from "../../data/skills.json";
+import SectionHeading from "../ui/SectionHeading.astro";
+
+const skillContext: Record<string, string> = {
+  "AI / LLM": "Used in Enquiro for agent workflows, RAG structure, and provider routing.",
+  "ML / CV": "Used for the CT segmentation project, evaluation, and visual mask review.",
+  Programming: "Used across portfolio projects, scripts, simulations, and application code.",
+  "Web / Backend": "Used for deployed apps, API work, product interfaces, and prototypes.",
+  "Databases / Cloud": "Used for persistence, auth-backed product flows, and project deployment.",
+  Tools: "Used for version control, containerization, and shipping projects."
+};
+---
+
+<section class="section-shell" id="skills">
+  <SectionHeading
+    eyebrow="What I use"
+    title="My technical toolkit."
+    summary="These are the tools I have used across my AI workflows, full-stack applications, computer vision work, and simulation projects."
+  />
+  <div class="skills-grid">
+    {skills.groups.map((group) => (
+      <article class="skill-group">
+        <h3>{group.name}</h3>
+        <p>{skillContext[group.name]}</p>
+        <div class="tag-row">
+          {group.items.map((item) => <span>{item}</span>)}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

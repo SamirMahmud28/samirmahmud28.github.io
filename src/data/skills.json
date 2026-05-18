@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "name": "AI / LLM",
+      "items": ["LangGraph", "LangChain", "RAG", "ChromaDB", "Multi-agent workflows", "LLM routing"]
+    },
+    {
+      "name": "ML / CV",
+      "items": ["PyTorch", "TensorFlow", "Deep learning", "Computer vision", "Image segmentation", "Model evaluation"]
+    },
+    {
+      "name": "Programming",
+      "items": ["Python", "C", "C++", "Java", "JavaScript", "TypeScript"]
+    },
+    {
+      "name": "Web / Backend",
+      "items": ["FastAPI", "React", "Tailwind", "Streamlit"]
+    },
+    {
+      "name": "Databases / Cloud",
+      "items": ["SQL", "PostgreSQL", "Supabase", "Firebase", "Cloudflare R2"]
+    },
+    {
+      "name": "Tools",
+      "items": ["Docker", "Git", "GitHub", "Vercel"]
+    }
+  ]
+}

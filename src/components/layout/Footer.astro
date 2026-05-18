@@ -1,0 +1,19 @@
+---
+import profile from "../../data/profile.json";
+import links from "../../data/links.json";
+---
+
+<footer class="site-footer">
+  <div>
+    <strong>{profile.name}</strong>
+    <p>{profile.headline}</p>
+  </div>
+  <div class="footer-links">
+    <a href="/#projects">Projects</a>
+    <a href="/#contact">Contact</a>
+    <a href={links.github} target="_blank" rel="noreferrer">GitHub</a>
+    <a href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+    <a href={links.email}>Email</a>
+    <a href={links.resume}>Resume</a>
+  </div>
+</footer>

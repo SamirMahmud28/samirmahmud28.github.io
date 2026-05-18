@@ -1,0 +1,19 @@
+---
+import links from "../../data/links.json";
+import resume from "../../data/resume.json";
+---
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Samir Mahmud home">
+    <span>Samir Mahmud</span>
+  </a>
+  <nav aria-label="Primary navigation">
+    <a href="/#projects">Projects</a>
+    <a href="/#skills">Skills</a>
+    <a href="/#about">About</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#contact">Contact</a>
+    <a href={links.github} target="_blank" rel="noreferrer">GitHub</a>
+    <a class="nav-cta" href={resume.file}>{resume.label}</a>
+  </nav>
+</header>

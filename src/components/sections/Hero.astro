@@ -1,0 +1,30 @@
+---
+import profile from "../../data/profile.json";
+import links from "../../data/links.json";
+import resume from "../../data/resume.json";
+
+const focusAreas = ["AI systems", "Full-stack apps", "Computer vision", "Robot simulation"];
+---
+
+<section class="hero section-shell">
+  <div class="hero-copy">
+    <p class="eyebrow">{profile.location}</p>
+    <div class="hero-main">
+      <h1>{profile.name}</h1>
+      <p class="hero-kicker">I build deployed AI and full-stack systems.</p>
+      <p class="hero-summary">
+        I am a final-year CSE student focused on multi-agent LLM workflows,
+        RAG applications, computer vision, and robotics simulations.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#projects">View Projects</a>
+        <a class="button secondary" href={resume.file}>{resume.label}</a>
+        <a class="button ghost" href={links.github} target="_blank" rel="noreferrer">GitHub</a>
+        <a class="button ghost" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+      <div class="hero-focus-row" aria-label="Portfolio focus areas">
+        {focusAreas.map((area) => <span>{area}</span>)}
+      </div>
+    </div>
+  </div>
+</section>

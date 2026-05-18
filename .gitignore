@@ -1,0 +1,11 @@
+.astro/
+dist/
+node_modules/
+samir_portfolio_docs/
+
+.env
+.env.*
+!.env.example
+
+*.log
+*.tmp
