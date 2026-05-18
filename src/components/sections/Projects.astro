@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import SectionHeading from "../ui/SectionHeading.astro";
+import ProjectImage from "../visuals/ProjectImage.astro";
 import ProjectVisual from "../visuals/ProjectVisual.astro";
 import { getProjectUrl } from "../../lib/projects";
 
@@ -43,7 +44,19 @@ const others = projects.filter((project) => project.slug !== "enquiro");
         </div>
       </div>
       <div class="featured-visual-wrap">
-        <ProjectVisual motif={featured.data.visualMotif} label={`${featured.data.title} schematic visual`} />
+        {
+          featured.data.coverImage ? (
+            <ProjectImage
+              src={featured.data.coverImage.src}
+              alt={featured.data.coverImage.alt}
+              caption={featured.data.coverImage.caption}
+              loading="eager"
+              className="project-cover-visual"
+            />
+          ) : (
+            <ProjectVisual motif={featured.data.visualMotif} label={`${featured.data.title} schematic visual`} />
+          )
+        }
       </div>
     </article>
   )}
@@ -53,7 +66,18 @@ const others = projects.filter((project) => project.slug !== "enquiro");
       <article class="project-row">
         <a class="project-cover-link" href={getProjectUrl(project)} aria-label={`Open ${project.data.title} project details`}></a>
         <div class="project-row-index">0{index + 2}</div>
-        <ProjectVisual motif={project.data.visualMotif} label={`${project.data.title} schematic visual`} />
+        {
+          project.data.coverImage ? (
+            <ProjectImage
+              src={project.data.coverImage.src}
+              alt={project.data.coverImage.alt}
+              caption={project.data.coverImage.caption}
+              className="project-cover-visual"
+            />
+          ) : (
+            <ProjectVisual motif={project.data.visualMotif} label={`${project.data.title} schematic visual`} />
+          )
+        }
         <div class="project-row-body">
           <div class="project-title-row">
             <p class="project-meta">{project.data.category}</p>

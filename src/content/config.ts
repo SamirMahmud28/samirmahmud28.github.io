@@ -1,5 +1,12 @@
 import { defineCollection, z } from "astro:content";
 
+const projectImage = z.object({
+  src: z.string(),
+  alt: z.string(),
+  caption: z.string().optional(),
+  emphasis: z.boolean().optional(),
+});
+
 const projects = defineCollection({
   type: "content",
   schema: z.object({
@@ -18,6 +25,8 @@ const projects = defineCollection({
       })
       .default({}),
     visualMotif: z.enum(["agent-workflow", "segmentation", "robot-grid", "circuit"]),
+    coverImage: projectImage.optional(),
+    gallery: z.array(projectImage).optional(),
     summary: z.string(),
     highlights: z.array(z.string()),
     note: z.string().optional(),

@@ -16,6 +16,24 @@ links:
   live: "https://enquiro-gilt.vercel.app"
   github: "https://github.com/SamirMahmud28/enquiro-showcase"
 visualMotif: "agent-workflow"
+coverImage:
+  src: "/projects/enquiro/poster-preview.webp"
+  alt: "Enquiro final-year project demonstration poster showing the research workflow, architecture, features, and live product status."
+  caption: "Final-year project demonstration poster used at the Enquiro stall."
+gallery:
+  - src: "/projects/enquiro/poster-preview.webp"
+    alt: "Enquiro project poster with system architecture, key features, methodology, and demo-day product messaging."
+    caption: "Primary showcase poster for the final-year project demonstration."
+    emphasis: true
+  - src: "/projects/enquiro/homepage.png"
+    alt: "Enquiro homepage hero showing the multi-agent AI research platform product interface."
+    caption: "Homepage/product landing view for the deployed Enquiro app."
+  - src: "/projects/enquiro/workflow.png"
+    alt: "Enquiro architecture diagram showing research APIs, LLM routing, AI agents, and research studio pipeline."
+    caption: "Workflow architecture connecting research APIs, LLMs, agents, and media outputs."
+  - src: "/projects/enquiro/hero.png"
+    alt: "Enquiro product hero screen with the headline Research, Explore and Create."
+    caption: "Product hero visual used to introduce the research-agent workflow."
 summary: "My main project: a full-stack AI research platform that transforms a research topic into literature discovery, source review, outline generation, and paper drafting through a LangGraph multi-agent workflow."
 highlights:
   - "Built and deployed a multi-agent research workflow with human approval checkpoints."

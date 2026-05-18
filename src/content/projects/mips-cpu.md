@@ -13,6 +13,30 @@ stack:
 links:
   github: "https://github.com/samirmahmud28/24-bit-mips-cpu"
 visualMotif: "circuit"
+coverImage:
+  src: "/projects/mips-cpu/datapath.png"
+  alt: "Logisim 24-bit MIPS datapath with instruction memory, register file, ALU control, and memory wiring."
+  caption: "Full 24-bit MIPS-like datapath built in Logisim."
+gallery:
+  - src: "/projects/mips-cpu/datapath.png"
+    alt: "Complete Logisim datapath for the 24-bit MIPS-like CPU."
+    caption: "Complete datapath tying instruction memory, register file, ALU, control, and data memory together."
+    emphasis: true
+  - src: "/projects/mips-cpu/instruction-set.png"
+    alt: "Instruction format table showing R-type, I-type, and J-type field lengths."
+    caption: "Instruction formats used by the custom assembler."
+  - src: "/projects/mips-cpu/register-file.png"
+    alt: "Logisim register file module for the 24-bit MIPS-like CPU."
+    caption: "Register file submodule."
+  - src: "/projects/mips-cpu/alu.png"
+    alt: "Logisim ALU module for the 24-bit MIPS-like CPU."
+    caption: "ALU submodule."
+  - src: "/projects/mips-cpu/alu-control-unit.png"
+    alt: "Logisim ALU control unit module for decoding ALU operations."
+    caption: "ALU control unit."
+  - src: "/projects/mips-cpu/main-control-unit.png"
+    alt: "Logisim main control unit module for CPU control signals."
+    caption: "Main control unit."
 summary: "My low-level systems project: a 24-bit MIPS-like CPU designed in Logisim with a Python assembler for generating machine code."
 highlights:
   - "Designed a 24-bit MIPS-like CPU in Logisim."

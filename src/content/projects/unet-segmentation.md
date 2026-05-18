@@ -13,6 +13,15 @@ stack:
 links:
   github: "https://github.com/samirmahmud28/unet-multi-organ-segmentation-flare21"
 visualMotif: "segmentation"
+coverImage:
+  src: "/projects/unet-segmentation/FLARE21_Segmentation_results.png"
+  alt: "FLARE21 abdominal CT segmentation comparison with CT image, ground truth mask, and predicted mask."
+  caption: "CT image, ground truth mask, and predicted mask comparison."
+gallery:
+  - src: "/projects/unet-segmentation/FLARE21_Segmentation_results.png"
+    alt: "U-Net segmentation result comparing abdominal CT image, ground truth organ mask, and predicted organ mask."
+    caption: "Qualitative segmentation result: CT slice, ground truth mask, and predicted mask."
+    emphasis: true
 summary: "My computer vision project for FLARE21 abdominal CT scans, including 3D-to-2D axial preprocessing, mask generation, training, validation, and qualitative error analysis."
 highlights:
   - "Validation reached 0.966 macro Dice/F1 and 0.934 macro IoU on foreground organ classes."

@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/layout/Header.astro";
 import Footer from "../../components/layout/Footer.astro";
+import ProjectImage from "../../components/visuals/ProjectImage.astro";
 import ProjectVisual from "../../components/visuals/ProjectVisual.astro";
 
 export async function getStaticPaths() {
@@ -41,7 +42,19 @@ const allProjects = (await getCollection("projects"))
           </div>
         </div>
         <div class="project-detail-visual">
-          <ProjectVisual motif={project.data.visualMotif} label={`${project.data.title} schematic visual`} />
+          {
+            project.data.coverImage ? (
+              <ProjectImage
+                src={project.data.coverImage.src}
+                alt={project.data.coverImage.alt}
+                caption={project.data.coverImage.caption}
+                loading="eager"
+                className="project-detail-cover"
+              />
+            ) : (
+              <ProjectVisual motif={project.data.visualMotif} label={`${project.data.title} schematic visual`} />
+            )
+          }
           <div class="project-detail-facts" aria-label="Project facts">
             <span>
               <strong>Status</strong>
@@ -63,6 +76,24 @@ const allProjects = (await getCollection("projects"))
           <div class="project-writeup">
             <Content />
           </div>
+          {
+            project.data.gallery && project.data.gallery.length > 0 && (
+              <section class="visual-proof" aria-labelledby="visual-proof-title">
+                <p class="eyebrow">Visual proof</p>
+                <h2 id="visual-proof-title">Project images</h2>
+                <div class="visual-proof-grid">
+                  {project.data.gallery.map((image) => (
+                    <ProjectImage
+                      src={image.src}
+                      alt={image.alt}
+                      caption={image.caption}
+                      emphasis={image.emphasis}
+                    />
+                  ))}
+                </div>
+              </section>
+            )
+          }
         </div>
         <aside class="detail-next" aria-label="More projects">
           <p class="eyebrow">Next locations</p>

@@ -518,6 +518,55 @@ li {
   overflow: hidden;
 }
 
+.project-image {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 10px;
+  overflow: hidden;
+}
+
+.project-image img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) - 2px);
+  object-fit: contain;
+}
+
+.project-image figcaption {
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.project-cover-visual,
+.project-detail-cover {
+  min-height: 100%;
+}
+
+.project-cover-visual img {
+  min-height: 210px;
+  max-height: 430px;
+}
+
+.project-row .project-cover-visual img {
+  min-height: 170px;
+  max-height: 220px;
+}
+
+.project-row .project-cover-visual figcaption {
+  font-size: 0.74rem;
+}
+
+.project-detail-cover img {
+  max-height: 520px;
+}
+
 .workflow-map,
 .scan-grid,
 .robot-grid,
@@ -785,6 +834,30 @@ li {
   font-size: 1.25rem;
 }
 
+.visual-proof {
+  margin-top: 40px;
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+}
+
+.visual-proof h2 {
+  margin-bottom: 20px;
+}
+
+.visual-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.visual-proof-grid .project-image-emphasis {
+  grid-column: 1 / -1;
+}
+
+.visual-proof-grid .project-image img {
+  max-height: 520px;
+}
+
 .detail-next {
   align-self: start;
   position: sticky;
@@ -945,7 +1018,15 @@ li {
     min-height: 170px;
   }
 
+  .project-row .project-cover-visual img {
+    max-height: 260px;
+  }
+
   .project-detail-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .visual-proof-grid {
     grid-template-columns: 1fr;
   }
 

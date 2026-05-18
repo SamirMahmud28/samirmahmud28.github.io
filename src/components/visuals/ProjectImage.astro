@@ -1,0 +1,20 @@
+---
+interface ImageData {
+  src: string;
+  alt: string;
+  caption?: string;
+  emphasis?: boolean;
+}
+
+interface Props extends ImageData {
+  className?: string;
+  loading?: "eager" | "lazy";
+}
+
+const { src, alt, caption, emphasis = false, className = "", loading = "lazy" } = Astro.props;
+---
+
+<figure class:list={["project-image", emphasis && "project-image-emphasis", className]}>
+  <img src={src} alt={alt} loading={loading} decoding="async" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
